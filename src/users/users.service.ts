@@ -24,18 +24,8 @@ export class UsersService {
   }
 
   async findById(id: string): Promise<UserDto | null> {
-    const numericId = parseInt(id, 10);
-
-    if (isNaN(numericId)) {
-      throw new BadRequestException('Invalid user ID');
-    }
-
-    const user = await this.usersRepository.findOne({
-      where: { id: numericId },
-    });
-    if (!user) {
-      throw new NotFoundException('User not found');
-    }
+    const user = await this.usersRepository.findOne({ where: { id } });
+    if (!user) throw new NotFoundException('User not found');
     return UserDto.fromEntity(user);
   }
 
@@ -45,17 +35,15 @@ export class UsersService {
   }
 
   async update(id: string, user: User): Promise<UserDto | null> {
-    const numericId = parseInt(id, 10);
-    await this.findById(id);
+    await this.findById(id); // garante que existe
     await this.usersRepository.update(id, user);
-    const userUpdated = await this.usersRepository.findOne({
-      where: { id: numericId },
-    });
-    return UserDto.fromEntity(userUpdated);
+    const updatedUser = await this.usersRepository.findOne({ where: { id } });
+    return UserDto.fromEntity(updatedUser);
   }
 
-  async delete(id: number): Promise<boolean> {
+  async delete(id: string): Promise<boolean> {
     const result = await this.usersRepository.delete(id);
     return result.affected !== 0;
   }
+  
 }

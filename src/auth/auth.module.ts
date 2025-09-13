@@ -9,10 +9,8 @@ import { UsersModule } from '../users/users.module';
 
 @Module({
   imports: [
-    ConfigModule.forRoot(), //carrega o arquivo .env
     UsersModule,
-    PassportModule, //permite usar a estratégia Passport para autenticação
-    JwtModule.registerAsync({
+        JwtModule.registerAsync({
       imports: [ConfigModule],
       inject: [ConfigService],
       useFactory: async (configService: ConfigService) => ({
@@ -23,6 +21,6 @@ import { UsersModule } from '../users/users.module';
   ],
   controllers: [AuthController],
   providers: [AuthService, JwtStrategy],
-  exports: [AuthService],
 })
+
 export class AuthModule {}

@@ -1,11 +1,12 @@
-import { Entity, Column, PrimaryGeneratedColumn } from 'typeorm';
+import { Entity, Column, PrimaryGeneratedColumn, CreateDateColumn } from 'typeorm';
 
 @Entity('users')
 export class User {
-    @PrimaryGeneratedColumn()
-    id!: number;
 
-    @Column()
+    @PrimaryGeneratedColumn('uuid')
+    id!: string;
+
+    @Column({ unique: true })
     username: string;
 
     @Column()
@@ -14,9 +15,28 @@ export class User {
     @Column({ default: 'user' })
     role: string;
 
-    @Column({ type: 'boolean', default: true })
+    @Column({ default: true })
     isActive: boolean;
 
-    @Column({ type: 'datetime', nullable: true })
+    @Column({ type: 'timestamp', nullable: true })
     lastLogin: Date | null;
+
+    @Column()
+    phone: string;
+
+    @Column()
+    timezone: string;
+
+    @Column()
+    windowHours: number;
+
+    @Column()
+    maxAttempts: number;
+
+    @Column("text", { array: true, default: [] })
+    channels: string[];
+
+    @CreateDateColumn()
+    createdAt: Date;
+
 }

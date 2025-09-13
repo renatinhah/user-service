@@ -10,20 +10,34 @@ export class AuthService {
     private jwtService: JwtService,
   ) {}
 
+  // async validateUser(username: string, pass: string): Promise<any> {
+  //   console.log(`Validating user: ${username}`);
+  //   const user = await this.usersService.findByName(username);
+
+  //   if (user) {
+  //     const passwordMatch = await bcrypt.compare(pass, user.password);
+  //     console.log('Password match:', passwordMatch);
+
+  //     if (passwordMatch) {
+  //       const { password: _, ...result } = user;
+  //       return result;
+  //     }
+  //   }
+  //   console.log('Password dont match!');
+  //   return null;
+  // }
+
   async validateUser(username: string, pass: string): Promise<any> {
-    console.log(`Validating user: ${username}`);
     const user = await this.usersService.findByName(username);
 
     if (user) {
-      const passwordMatch = await bcrypt.compare(pass, user.password);
-      console.log('Password match:', passwordMatch);
-
-      if (passwordMatch) {
+      // COMPARAÇÃO SIMPLIFICADA TEMPORÁRIA
+      if (pass === user.password) {
         const { password: _, ...result } = user;
         return result;
       }
     }
-    console.log('Password dont match!');
+
     return null;
   }
 

@@ -1,6 +1,6 @@
 import { Controller, Post, Body, UnauthorizedException } from '@nestjs/common';
 import { AuthService } from './auth.service';
-import { LoginDto } from './dto/login.dto'; // Certifique-se de que o DTO de login está correto
+import { LoginDto } from './dto/login.dto';
 
 @Controller('auth')
 export class AuthController {
@@ -13,8 +13,8 @@ export class AuthController {
       loginDto.password,
     );
     if (!user) {
-      throw new UnauthorizedException(); // Lança um erro de autorização
+      throw new UnauthorizedException('Invalid credentials');
     }
-    return this.authService.login(user); // Gera e retorna o token JWT
+    return this.authService.login(user); // o token é criado aqui
   }
 }

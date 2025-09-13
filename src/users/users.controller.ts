@@ -23,6 +23,7 @@ export class UsersController {
 
   @Get()
   async findAll(): Promise<UserDto[]> {
+    // usar paginação
     return this.usersService.findAll();
   }
 
@@ -47,12 +48,11 @@ export class UsersController {
   }
 
   @Delete(':id')
-  async delete(@Param('id') id: number): Promise<{ success: boolean }> {
+  async delete(@Param('id') id: string): Promise<{ success: boolean }> {
     const success = await this.usersService.delete(id);
-    if (!success) {
-      throw new NotFoundException('User not found');
-    }
-
+    if (!success) throw new NotFoundException('User not found');
     return { success };
   }
+
+
 }
