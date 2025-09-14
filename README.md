@@ -1,6 +1,6 @@
 # 🚀 Projeto NestJS (API com JWT e PostgreSQL)
 
-Backend em **Node.js/NestJS** com autenticação via **JWT** e persistência em **PostgreSQL**.
+Backend em **Node.js/NestJS** com autenticação via **JWT**, persistência em **PostgreSQL** e documentação **Swagger**.
 
 ---
 
@@ -58,14 +58,6 @@ src/
  ├── app.service.ts
  └── main.ts           # Ponto de entrada da aplicação
 ```
-
----
-
-## 🧪 Scripts para rodar a aplicação NestJS localmente
-- `npm run start:dev` → roda em modo desenvolvimento (hot reload)
-- `npm run start:prod` → roda em modo produção
-- `npm run test` → executa testes unitários
-- `npm run build` → gera build de produção
 
 ---
 

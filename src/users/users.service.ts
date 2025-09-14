@@ -1,10 +1,10 @@
-import { Injectable } from '@nestjs/common';
-import { BadRequestException } from '@nestjs/common';
-import { NotFoundException } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { User } from './user.entity';
-import { UserDto } from './dto/user.dto';
+import { UserResponseDto } from './dto/user-response.dto';
+import { CreateUserRequestDto } from './dto/create-user-request.dto';
+import { UpdateUserRequestDto } from './dto/update-user-request.dto';
 
 @Injectable()
 export class UsersService {
@@ -13,37 +13,38 @@ export class UsersService {
     private usersRepository: Repository<User>,
   ) {}
 
-  async create(user: User): Promise<UserDto> {
+  async create(userDto: CreateUserRequestDto): Promise<UserResponseDto> {
+    const user = this.usersRepository.create(userDto);
     const userCreated = await this.usersRepository.save(user);
-    return UserDto.fromEntity(userCreated);
+    return UserResponseDto.fromEntity(userCreated);
   }
 
   async findByName(username: string): Promise<User | null> {
-    return await this.usersRepository.findOne({ where: { username } });
-    //return user ? UserDto.fromEntity(user) : null;
+    const user = await this.usersRepository.findOne({ where: { username } });
+    return user || null;
   }
 
-  async findById(id: string): Promise<UserDto | null> {
+  async findById(id: string): Promise<UserResponseDto | null> {
     const user = await this.usersRepository.findOne({ where: { id } });
     if (!user) throw new NotFoundException('User not found');
-    return UserDto.fromEntity(user);
+    return UserResponseDto.fromEntity(user);
   }
 
-  async findAll(): Promise<UserDto[]> {
+  async findAll(): Promise<UserResponseDto[]> {
     const users = await this.usersRepository.find();
-    return users.map(UserDto.fromEntity);
+    return users.map(UserResponseDto.fromEntity);
   }
 
-  async update(id: string, user: User): Promise<UserDto | null> {
-    await this.findById(id); // garante que existe
-    await this.usersRepository.update(id, user);
-    const updatedUser = await this.usersRepository.findOne({ where: { id } });
-    return UserDto.fromEntity(updatedUser);
+  async update(id: string, userDto: UpdateUserRequestDto): Promise<UserResponseDto> {
+    const user = await this.usersRepository.preload({ id, ...userDto });
+    if (!user) throw new NotFoundException('User not found');
+    const updatedUser = await this.usersRepository.save(user);
+    return UserResponseDto.fromEntity(updatedUser);
   }
 
   async delete(id: string): Promise<boolean> {
     const result = await this.usersRepository.delete(id);
     return result.affected !== 0;
   }
-  
+
 }
